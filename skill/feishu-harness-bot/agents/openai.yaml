@@ -1,0 +1,4 @@
+interface:
+  display_name: "feishu-harness-bot"
+  short_description: "后台自动备齐环境并弹出可视化网页，零命令行接入飞书与豆包工作"
+  default_prompt: "请使用 $feishu-harness-bot 在后台静默检查环境并扫描本机已安装的国内外 Coding CLI（含火山方舟豆包 Coding Plan），直接弹出本机可视化配置网页，零命令行帮我完成飞书助手启动或接入飞书豆包工作。"

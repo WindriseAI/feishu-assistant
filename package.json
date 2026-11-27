@@ -1,0 +1,38 @@
+{
+  "name": "feishu-agy-bot",
+  "version": "1.0.0",
+  "description": "Feishu long-connection bot & Doubao Work MCP bridge for local multi-harness coding CLIs with portable cross-model context",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "feishu-harness-bot": "./bin/feishu-harness-bot.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.mjs",
+    "start:mcp": "node src/index.mjs --mcp-only",
+    "setup": "node src/index.mjs --setup-web --open-browser",
+    "setup:web": "node src/index.mjs --setup-web --open-browser",
+    "setup:cli": "node ops/setup.mjs",
+    "probe": "node skill/feishu-harness-bot/scripts/probe-harnesses.mjs",
+    "pack:doubao": "node ops/pack-doubao-skill.mjs",
+    "pack:release": "node ops/pack-release.mjs",
+    "sim": "node tools/dry-run-sim.mjs --mock-agy --auto",
+    "test": "node --test --test-concurrency=2 tests/*.test.mjs",
+    "test:file": "node --test --test-concurrency=2"
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "^2.12.0",
+    "@larksuiteoapi/node-sdk": "^1.50.0",
+    "@xsai/generate-transcription": "^0.5.1",
+    "croner": "^11.0.1",
+    "fdir": "^6.5.0",
+    "fflate": "^0.8.3",
+    "gpt-tokenizer": "^4.1.2",
+    "marked": "^18.3.0",
+    "parse-diff": "^0.14.0",
+    "tree-kill": "^1.2.2"
+  }
+}

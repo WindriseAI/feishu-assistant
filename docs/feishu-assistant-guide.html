@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>飞书助手 · 使用说明</title>
+<style>
+:root {
+  --bg: #f6f6f3;
+  --surface: #ffffff;
+  --surface-2: #efefea;
+  --ink: #1b1c1e;
+  --ink-2: #55575c;
+  --ink-3: #8a8c91;
+  --line: #e2e2dc;
+  --accent: #2f5bd3;
+  --accent-soft: #e6ecfb;
+  --on-accent: #ffffff;
+  --q: #1f8a5b;      /* 普通问题 */
+  --q-soft: #e3f3ea;
+  --bug: #c2560f;    /* 报故障 */
+  --bug-soft: #fbeadd;
+  --chg: #6a46c9;    /* 要改代码 */
+  --chg-soft: #ece6fa;
+  --own: #8a6a12;    /* 负责人私聊 */
+  --own-soft: #f6efd9;
+  --no: #b4b6ba;
+  --radius: 14px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --t: 220ms;
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111214;
+    --surface: #1a1b1e;
+    --surface-2: #232428;
+    --ink: #ececee;
+    --ink-2: #a9abb1;
+    --ink-3: #74767c;
+    --line: #2c2e33;
+    --accent: #7c9bff;
+    --accent-soft: #1d2540;
+    --on-accent: #0d1430;
+    --q: #4cc58c;
+    --q-soft: #15291f;
+    --bug: #f0915a;
+    --bug-soft: #33200f;
+    --chg: #a98bff;
+    --chg-soft: #251c3d;
+    --own: #e0bd5c;
+    --own-soft: #2e2711;
+    --no: #4a4c52;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 var(--font);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { margin: 0; line-height: 1.3; letter-spacing: .01em; }
+p { margin: 0; }
+button { font: inherit; color: inherit; }
+kbd, .say {
+  font: inherit;
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: .92em;
+  white-space: nowrap;
+}
+
+/* ---------- 顶部导航 ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav .wrap { display: flex; align-items: center; gap: 16px; height: 52px; }
+.brand { font-weight: 650; white-space: nowrap; }
+.nav-links {
+  display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+  margin-left: auto; padding: 4px 0;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a {
+  color: var(--ink-2); text-decoration: none; font-size: 14px;
+  padding: 6px 12px; border-radius: 999px; white-space: nowrap;
+  transition: background-color var(--t) var(--ease), color var(--t) var(--ease);
+}
+.nav-links a:hover { background: var(--surface-2); color: var(--ink); }
+.nav-links a.on { background: var(--ink); color: var(--bg); }
+@media (max-width: 640px) {
+  .brand { display: none; }
+  .nav-links { margin-left: -4px; }
+}
+
+/* ---------- 首屏 ---------- */
+.hero { padding: 56px 0 24px; }
+.eyebrow { color: var(--ink-3); font-size: 14px; letter-spacing: .08em; }
+.hero h1 { font-size: clamp(30px, 6vw, 44px); margin-top: 8px; font-weight: 700; }
+.hero .lead { color: var(--ink-2); font-size: clamp(16px, 2.4vw, 19px); margin-top: 12px; max-width: 36em; }
+.bridge {
+  margin-top: 32px;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+}
+.end {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px; display: flex; gap: 14px; align-items: center;
+}
+.end svg { flex: none; width: 40px; height: 40px; }
+.end b { display: block; font-size: 17px; }
+.end span { color: var(--ink-2); font-size: 14px; }
+.wire { display: grid; justify-items: center; gap: 4px; color: var(--ink-3); font-size: 12px; text-align: center; }
+.wire i {
+  display: block; width: 64px; height: 2px; border-radius: 2px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 11px);
+  background-size: 22px 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wire i { animation: flow 1.6s linear infinite; }
+  @keyframes flow { to { background-position: 22px 0; } }
+}
+@media (max-width: 640px) {
+  .bridge { grid-template-columns: 1fr; }
+  .wire { grid-auto-flow: column; justify-content: center; align-items: center; gap: 8px; }
+  .wire i { width: 2px; height: 28px; background: repeating-linear-gradient(180deg, var(--accent) 0 6px, transparent 6px 11px); background-size: 2px 22px; }
+  @media (prefers-reduced-motion: no-preference) { @keyframes flow { to { background-position: 0 22px; } } }
+}
+.who {
+  margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--ink-2); font-size: 14px;
+}
+.who b { color: var(--ink); font-weight: 600; }
+
+/* ---------- 章节 ---------- */
+section { padding: 56px 0 8px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.sec-no { color: var(--accent); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+.sec-head h2 { font-size: clamp(22px, 4vw, 28px); }
+.sec-sub { color: var(--ink-2); margin-bottom: 24px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px;
+}
+.label { font-size: 13px; color: var(--ink-3); letter-spacing: .04em; margin-bottom: 10px; }
+
+/* ---------- 1 能做什么 ---------- */
+.feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 820px) { .feats { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .feats { grid-template-columns: 1fr; } }
+.feat { display: flex; gap: 14px; align-items: flex-start; }
+.feat svg { flex: none; width: 36px; height: 36px; }
+.feat b { display: block; font-size: 16px; line-height: 1.4; margin: 6px 0 4px; }
+.feat p { color: var(--ink-2); font-size: 14px; line-height: 1.6; }
+.ico-bg { fill: var(--accent-soft); }
+.ico-fg { stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ai-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.ai-row span {
+  font-size: 13px; padding: 3px 10px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--ink-2); background: var(--surface);
+}
+
+/* ---------- 分段选择器（通用） ---------- */
+.seg {
+  display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px;
+  background: var(--surface-2); border-radius: 12px;
+}
+.seg button {
+  border: 0; background: transparent; cursor: pointer;
+  padding: 7px 14px; border-radius: 9px; font-size: 14px; color: var(--ink-2);
+  transition: background-color var(--t) var(--ease), color var(--t) var(--ease), transform 120ms var(--ease);
+  touch-action: manipulation;
+}
+.seg button:hover { color: var(--ink); }
+.seg button:active { transform: scale(.97); }
+.seg button[aria-checked="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); font-weight: 600; }
+.seg button small { color: var(--ink-3); font-weight: 400; margin-left: 4px; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- 2 群消息模拟器 ---------- */
+.sim { display: grid; gap: 16px; }
+.sim-controls { display: grid; gap: 12px; }
+.sim-controls .seg { justify-self: start; }
+.msgs { display: flex; flex-wrap: wrap; gap: 8px; }
+.msg-chip {
+  border: 1px solid var(--line); background: var(--surface); cursor: pointer;
+  padding: 8px 14px; border-radius: 18px 18px 18px 6px; font-size: 14px; text-align: left;
+  transition: border-color var(--t) var(--ease), background-color var(--t) var(--ease), transform 120ms var(--ease);
+  touch-action: manipulation;
+}
+.msg-chip:hover { border-color: var(--ink-3); }
+.msg-chip:active { transform: scale(.98); }
+.msg-chip[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.msg-chip .at { color: var(--accent); }
+
+.flow { display: grid; grid-template-columns: repeat(3, 1fr) 1.35fr; gap: 10px; align-items: stretch; }
+@media (max-width: 760px) { .flow { grid-template-columns: 1fr; } }
+.node {
+  position: relative; border-radius: 12px; padding: 12px 14px; border: 1px solid var(--line);
+  background: var(--surface); font-size: 14px;
+  transition: opacity var(--t) var(--ease), border-color var(--t) var(--ease);
+}
+.node .step { font-size: 12px; color: var(--ink-3); }
+.node b { display: block; font-size: 15px; margin: 2px 0; }
+.node p { color: var(--ink-2); font-size: 13px; line-height: 1.55; }
+.node.live { border-color: var(--accent); }
+.node .verdict { margin-top: 8px; font-size: 13px; font-weight: 600; min-height: 1.5em; }
+.flow .node:not(:last-child)::after {
+  content: ""; position: absolute; right: -9px; top: 50%; width: 8px; height: 8px;
+  border-top: 2px solid var(--ink-3); border-right: 2px solid var(--ink-3);
+  transform: translateY(-50%) rotate(45deg);
+}
+@media (max-width: 760px) {
+  .flow .node:not(:last-child)::after { right: auto; left: 50%; top: auto; bottom: -9px; transform: translateX(-50%) rotate(135deg); }
+}
+.lanes { display: grid; gap: 6px; }
+.lane {
+  display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 9px;
+  font-size: 13px; border: 1px solid transparent; background: var(--surface-2); color: var(--ink-2);
+  transition: opacity var(--t) var(--ease), background-color var(--t) var(--ease), border-color var(--t) var(--ease), color var(--t) var(--ease);
+}
+.lane .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: currentColor; }
+.lane[data-k="question"] { --c: var(--q); --cs: var(--q-soft); }
+.lane[data-k="bug"] { --c: var(--bug); --cs: var(--bug-soft); }
+.lane[data-k="change"] { --c: var(--chg); --cs: var(--chg-soft); }
+.lane[data-k="owner"] { --c: var(--own); --cs: var(--own-soft); }
+.lane .dot { color: var(--c); }
+.lane.on { background: var(--cs); border-color: var(--c); color: var(--ink); font-weight: 600; }
+.lanes.has-on .lane:not(.on) { opacity: .45; }
+
+.screens { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .screens { grid-template-columns: 1fr; } .screen-body { min-height: 0; } }
+.screen { border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); overflow: hidden; }
+.screen-top {
+  display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line);
+  font-size: 13px; color: var(--ink-2);
+}
+.screen-top .pill { margin-left: auto; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--surface-2); color: var(--ink-3); }
+.screen.owner .screen-top { background: var(--own-soft); }
+.screen-body { padding: 14px; display: grid; gap: 8px; min-height: 172px; align-content: start; }
+.bubble {
+  max-width: 92%; padding: 8px 12px; border-radius: 14px; font-size: 14px; line-height: 1.55;
+  background: var(--surface-2);
+}
+.bubble.me { justify-self: end; background: var(--accent-soft); border-bottom-right-radius: 4px; }
+.bubble.bot { border-bottom-left-radius: 4px; }
+.bubble .from { display: block; font-size: 12px; color: var(--ink-3); margin-bottom: 2px; }
+.bubble.card-like { border: 1px solid var(--line); background: var(--surface); }
+.bubble .btns { display: flex; gap: 6px; margin-top: 8px; }
+.bubble .btns span { font-size: 12px; padding: 3px 10px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); }
+.bubble .btns span.pri { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.empty { color: var(--ink-3); font-size: 14px; padding: 8px 0; }
+.swap { transition: opacity 160ms var(--ease), transform 160ms var(--ease); }
+.swap.out { opacity: 0; transform: translateY(4px); }
+
+.note-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+@media (max-width: 760px) { .note-row { grid-template-columns: 1fr; } }
+.note { display: grid; grid-template-columns: 28px 1fr; gap: 10px; font-size: 14px; color: var(--ink-2); }
+.note b { color: var(--ink); display: block; }
+.note .n {
+  width: 28px; height: 28px; border-radius: 8px; background: var(--surface-2);
+  display: grid; place-items: center; font-weight: 700; color: var(--ink); font-size: 13px;
+}
+
+/* 谁能看到什么 */
+.matrix { width: 100%; border-collapse: collapse; font-size: 14px; }
+.matrix th, .matrix td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: center; }
+.matrix th:first-child, .matrix td:first-child { text-align: left; }
+.matrix thead th { font-weight: 600; color: var(--ink-2); font-size: 13px; white-space: nowrap; width: 5.5em; }
+.matrix thead th:first-child { width: auto; }
+.matrix tbody tr:last-child td { border-bottom: 0; }
+.yes, .nope { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; }
+.yes { background: var(--q-soft); color: var(--q); }
+.nope { background: var(--surface-2); color: var(--no); }
+.yes svg, .nope svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2.6; fill: none; stroke-linecap: round; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* 记忆 */
+.mem { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .mem { grid-template-columns: 1fr; } }
+.mem-stage { position: relative; min-height: 150px; }
+.mem-view { display: grid; gap: 10px; }
+.mem-view[hidden] { display: none; }
+.people { display: flex; gap: 10px; flex-wrap: wrap; }
+.person { display: grid; justify-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); }
+.avatar {
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 700; color: #fff; font-size: 15px;
+}
+.memchip {
+  font-size: 12px; padding: 3px 8px; border-radius: 6px; border: 1px dashed var(--ink-3); color: var(--ink-2);
+  background: var(--surface);
+}
+.shared-mem {
+  border: 1px dashed var(--ink-3); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: var(--ink-2);
+  display: flex; align-items: center; gap: 10px;
+}
+.mem-rules { display: grid; gap: 10px; align-content: start; font-size: 14px; color: var(--ink-2); }
+.mem-rules li { margin: 0; }
+.mem-rules ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+
+/* 三档使用范围 */
+.access-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+@media (max-width: 640px) { .access-grid { grid-template-columns: 1fr 1fr; } }
+.acc {
+  border-radius: 12px; padding: 12px; border: 1px solid var(--line); background: var(--surface);
+  display: grid; gap: 6px; align-content: start;
+  transition: opacity var(--t) var(--ease);
+}
+.acc .who2 { font-size: 13px; color: var(--ink-3); }
+.acc .st { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
+.acc p { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+.acc.off { opacity: .62; }
+.acc-desc { margin-top: 12px; color: var(--ink-2); font-size: 14px; }
+
+/* ---------- 3 豆包还是机器人 ---------- */
+.dest { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 760px) { .dest { grid-template-columns: 1fr; } }
+.dest-col {
+  border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); padding: 16px;
+  transition: opacity var(--t) var(--ease), border-color var(--t) var(--ease), transform var(--t) var(--ease);
+}
+.dest-col h3 { font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.dest-col .tag { font-size: 12px; font-weight: 500; color: var(--ink-3); margin-top: 2px; }
+.dest-col ul { margin: 10px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 14px; display: grid; gap: 4px; }
+.dest.picked .dest-col { opacity: .45; }
+.dest.picked .dest-col.on { opacity: 1; border-color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .dest.picked .dest-col.on { transform: translateY(-2px); }
+}
+.scen { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; }
+@media (max-width: 640px) { .scen { grid-template-columns: 1fr; } }
+.scen button {
+  text-align: left; cursor: pointer; padding: 12px 14px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--surface); font-size: 14px; line-height: 1.5;
+  display: flex; gap: 10px; align-items: center;
+  transition: border-color var(--t) var(--ease), background-color var(--t) var(--ease), transform 120ms var(--ease);
+  touch-action: manipulation;
+}
+.scen button:hover { border-color: var(--ink-3); }
+.scen button:active { transform: scale(.985); }
+.scen button[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.scen .where { margin-left: auto; font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.answer {
+  border-radius: var(--radius); padding: 16px 18px; background: var(--surface); border: 1px solid var(--accent);
+  display: grid; gap: 6px;
+}
+.answer b { font-size: 16px; }
+.answer p { color: var(--ink-2); font-size: 14px; }
+
+.trig { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+@media (max-width: 640px) { .trig { grid-template-columns: 1fr; } }
+.trig ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.trig li { font-size: 14px; display: flex; gap: 8px; align-items: flex-start; }
+.trig li .yes, .trig li .nope { flex: none; margin-top: 1px; }
+.relay {
+  margin-top: 16px; display: grid; grid-template-columns: 1fr 40px 1fr 40px 1fr; align-items: start; gap: 8px;
+  font-size: 13px; color: var(--ink-2); text-align: center;
+}
+.rstep { display: grid; gap: 6px; justify-items: center; }
+.rstep .cap { font-size: 12px; color: var(--ink-3); line-height: 1.5; }
+.relay .box { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--surface); color: var(--ink); font-size: 13px; }
+.relay .arr { height: 2px; background: var(--line); position: relative; margin-top: 17px; }
+.relay .arr::after {
+  content: ""; position: absolute; right: 0; top: 50%; width: 7px; height: 7px;
+  border-top: 2px solid var(--ink-3); border-right: 2px solid var(--ink-3);
+  transform: translateY(-50%) rotate(45deg);
+}
+@media (max-width: 640px) {
+  .relay { grid-template-columns: 1fr; }
+  .relay .arr { width: 2px; height: 18px; justify-self: center; margin-top: 0; }
+  .relay .arr::after { right: auto; left: 50%; top: auto; bottom: 0; transform: translateX(-50%) rotate(135deg); }
+}
+
+/* ---------- 4 口令 ---------- */
+.cmds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 760px) { .cmds { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 420px) { .cmds { grid-template-columns: 1fr; } }
+.cmd { display: grid; gap: 6px; padding: 14px 16px; }
+.cmd .say { justify-self: start; font-weight: 600; font-size: 15px; }
+.cmd p { color: var(--ink-2); font-size: 14px; line-height: 1.55; }
+.tip { margin-top: 12px; font-size: 14px; color: var(--ink-2); display: flex; gap: 8px; align-items: center; }
+
+/* ---------- 5 装好它 ---------- */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; counter-reset: s; }
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+.stepc { display: grid; gap: 8px; align-content: start; }
+.stepc .num {
+  width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--bg);
+  display: grid; place-items: center; font-weight: 700; font-size: 14px;
+}
+.stepc b { font-size: 16px; }
+.stepc p { color: var(--ink-2); font-size: 14px; }
+.mock-btn {
+  justify-self: start; font-size: 13px; padding: 5px 12px; border-radius: 8px;
+  background: var(--accent); color: var(--on-accent);
+}
+.mac-first {
+  margin-top: 4px; padding: 10px 12px; border-radius: 10px;
+  background: var(--bg); border: 1px dashed var(--line); font-size: 13px; color: var(--ink-2);
+}
+.stepc .mac-first b { display: block; font-size: 14px; color: var(--ink); margin-bottom: 4px; }
+.mac-first ol { margin: 0 0 6px; padding-left: 1.3em; display: grid; gap: 2px; }
+.stepc .mac-first p { font-size: 12px; color: var(--ink-3); }
+.ways { display: grid; gap: 6px; margin: 2px 0 2px; }
+.way {
+  display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg);
+}
+.way-ico { color: var(--accent); line-height: 0; padding-top: 1px; }
+.way > div { display: grid; gap: 4px; justify-items: start; }
+.stepc .way b { font-size: 14px; }
+.stepc .way p { font-size: 13px; }
+.way-or { justify-self: center; font-size: 12px; color: var(--ink-3); }
+.need { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .need { grid-template-columns: 1fr; } }
+.need .card { font-size: 14px; color: var(--ink-2); }
+.need b { color: var(--ink); display: block; margin-bottom: 4px; font-size: 15px; }
+
+/* ---------- 常见问题 ---------- */
+.faq { display: grid; gap: 8px; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.faq summary {
+  cursor: pointer; list-style: none; padding: 14px 16px; font-weight: 600; font-size: 15px;
+  display: flex; align-items: center; gap: 10px;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: ""; margin-left: auto; width: 8px; height: 8px; flex: none;
+  border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3);
+  transform: rotate(45deg); transition: transform var(--t) var(--ease);
+}
+.faq details[open] summary::after { transform: rotate(225deg); }
+.faq .a { padding: 0 16px 14px; color: var(--ink-2); font-size: 14px; }
+
+footer { padding: 48px 0 64px; color: var(--ink-3); font-size: 13px; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章节">
+  <div class="wrap">
+    <span class="brand">飞书助手</span>
+    <div class="nav-links">
+      <a href="#what">能做什么</a>
+      <a href="#group">群消息怎么走</a>
+      <a href="#doubao">豆包还是机器人</a>
+      <a href="#words">常用口令</a>
+      <a href="#setup">怎么装</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">使用说明</div>
+    <h1>把电脑上的 AI，搬进飞书</h1>
+    <p class="lead">私聊它，或在群里 @ 它，就能用电脑上已经登录好的 AI 问问题、看截图、报故障。</p>
+
+    <div class="bridge" aria-hidden="true">
+      <div class="end">
+        <svg viewBox="0 0 40 40"><rect class="ico-bg" width="40" height="40" rx="10"/><rect class="ico-fg" x="13" y="8" width="14" height="24" rx="3"/><path class="ico-fg" d="M18 28h4"/></svg>
+        <div><b>飞书</b><span>手机、电脑都行，私聊或群里 @</span></div>
+      </div>
+      <div class="wire"><i></i>不用买服务器</div>
+      <div class="end">
+        <svg viewBox="0 0 40 40"><rect class="ico-bg" width="40" height="40" rx="10"/><rect class="ico-fg" x="8" y="11" width="24" height="15" rx="2"/><path class="ico-fg" d="M15 31h10M20 26v5"/></svg>
+        <div><b>负责人的电脑</b><span>上面已经登录好的 AI 来回答</span></div>
+      </div>
+    </div>
+
+    <div class="who">
+      <span><b>负责人</b>：把飞书助手装在自己电脑上的人，一般就是扫码或授权建机器人的那个人</span>
+      <span><b>同事</b>：其他所有人</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 1 能做什么 -->
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">01</span><h2>能做什么</h2></div>
+    <p class="sec-sub">六个特点，一眼看完。</p>
+
+    <div class="feats">
+      <div class="card feat">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><rect class="ico-bg" width="36" height="36" rx="9"/><circle class="ico-fg" cx="13" cy="15" r="4"/><circle class="ico-fg" cx="23" cy="15" r="4"/><path class="ico-fg" d="M9 26c1-3 3-4 4-4s3 1 4 4M19 26c1-3 3-4 4-4s3 1 4 4"/></svg>
+        <div><b>用电脑上已登录的 AI</b>
+        <p>电脑上登录了哪个就用哪个，不用另外申请账号。</p></div>
+      </div>
+      <div class="card feat">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><rect class="ico-bg" width="36" height="36" rx="9"/><path class="ico-fg" d="M10 14h14l-4-4M26 22H12l4 4"/></svg>
+        <div><b>换 AI 不断片</b>
+        <p>发 <span class="say">换AI</span> 点一下就换，前面聊的照样记得。额度用完，一键换一家重跑。</p></div>
+      </div>
+      <div class="card feat">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><rect class="ico-bg" width="36" height="36" rx="9"/><path class="ico-fg" d="M12 9h9l5 5v13H12z"/><path class="ico-fg" d="M21 9v5h5M15 19h8M15 23h6"/></svg>
+        <div><b>看得懂截图、文件和飞书链接</b>
+        <p>云文档、知识库的链接，合并转发的聊天记录都能读。表格要先给机器人开读表格的权限。</p></div>
+      </div>
+      <div class="card feat">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><rect class="ico-bg" width="36" height="36" rx="9"/><circle class="ico-fg" cx="12" cy="14" r="3"/><circle class="ico-fg" cx="24" cy="14" r="3"/><path class="ico-fg" d="M18 9v18" stroke-dasharray="2 3"/><path class="ico-fg" d="M8 25c1-3 2-4 4-4s3 1 4 4M20 25c1-3 2-4 4-4s3 1 4 4"/></svg>
+        <div><b>群里每人一份记忆</b>
+        <p>同事之间不串话；在话题里聊，大家共用一份。</p></div>
+      </div>
+      <div class="card feat">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><rect class="ico-bg" width="36" height="36" rx="9"/><path class="ico-fg" d="M18 9l9 16H9z"/><path class="ico-fg" d="M18 15v5M18 23v.5"/></svg>
+        <div><b>报故障自动转给负责人</b>
+        <p>群里只回一句收到，分析和方案私下发给负责人。</p></div>
+      </div>
+      <div class="card feat">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><rect class="ico-bg" width="36" height="36" rx="9"/><rect class="ico-fg" x="11" y="16" width="14" height="11" rx="2"/><path class="ico-fg" d="M14 16v-3a4 4 0 0 1 8 0v3"/></svg>
+        <div><b>改代码只认负责人</b>
+        <p>同事只能问，不能改。要改，负责人点了批准才动手，在单独的分支里改。</p></div>
+      </div>
+    </div>
+
+    <div class="ai-row" aria-label="可以接的 AI 举例">
+      <span>Codex</span><span>Claude</span><span>Antigravity</span><span>Gemini</span><span>通义千问</span><span>Kimi</span><span>豆包</span><span>Qoder</span><span>OpenCode</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 群消息怎么走 -->
+<section id="group">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">02</span><h2>群里的消息怎么走</h2></div>
+    <p class="sec-sub">挑一条消息试试，看它走哪条路、群里和负责人各看到什么。</p>
+
+    <div class="sim">
+      <div class="sim-controls">
+        <div class="seg" role="radiogroup" aria-label="谁发的消息" id="sender">
+          <button type="button" role="radio" aria-checked="true" data-sender="colleague">同事发的</button>
+          <button type="button" role="radio" aria-checked="false" data-sender="owner">负责人发的</button>
+        </div>
+        <div class="msgs" role="radiogroup" aria-label="选一条消息" id="msgs"></div>
+      </div>
+
+      <div class="flow" id="flow">
+        <div class="node live">
+          <div class="step">第 1 步</div>
+          <b>在群里 @ 飞书助手</b>
+          <p>@ 它，或回复它的消息；不然它不接话。</p>
+        </div>
+        <div class="node live" id="n-who">
+          <div class="step">第 2 步</div>
+          <b>看是谁发的</b>
+          <p>负责人的消息不用 AI 分类；同事的消息先分一下类。</p>
+          <div class="verdict swap" id="v-who"></div>
+        </div>
+        <div class="node" id="n-cls">
+          <div class="step">第 3 步</div>
+          <b>先分类，再回答</b>
+          <p>一眼能认出的报故障直接转；其余单独问一次 AI：普通问题、报故障，还是要改代码？拿不准就当报故障。分类一般多等几秒，最长约一分钟。</p>
+          <div class="verdict swap" id="v-cls"></div>
+        </div>
+        <div class="node live">
+          <div class="step">第 4 步 · 去向</div>
+          <div class="lanes has-on" id="lanes">
+            <div class="lane" data-k="question"><span class="dot"></span>普通问题：群里直接回答</div>
+            <div class="lane" data-k="bug"><span class="dot"></span>报故障：群里回一句，转负责人</div>
+            <div class="lane" data-k="change"><span class="dot"></span>要改代码：群里回一句，转负责人确认</div>
+            <div class="lane" data-k="owner"><span class="dot"></span>负责人：不用 AI 分类，直接处理</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screens">
+        <div class="screen">
+          <div class="screen-top">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="6" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="11" cy="6" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 13c.6-2 2-3 3.5-3s2.9 1 3.5 3M7.5 13c.6-2 2-3 3.5-3s2.9 1 3.5 3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            群里所有人看到
+            <span class="pill">示意</span>
+          </div>
+          <div class="screen-body swap" id="scr-group" aria-live="polite"></div>
+        </div>
+        <div class="screen owner">
+          <div class="screen-top">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            只有负责人私聊里看到
+            <span class="pill">示意</span>
+          </div>
+          <div class="screen-body swap" id="scr-owner" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-row">
+      <div class="note"><span class="n">1</span><div><b>同一个人一次只跑一件</b>连着发的话，后面的排队，会提示「前面还有几条」。</div></div>
+      <div class="note"><span class="n">2</span><div><b>每人每小时最多转 5 条</b>超出的照样记下，等额度腾出来按先后转给负责人，每人最多排 10 条。</div></div>
+      <div class="note"><span class="n">3</span><div><b>宁可多转，不漏转</b>分类出错、超时或拿不准，一律当报故障转给负责人。</div></div>
+    </div>
+
+    <!-- 谁能看到什么 -->
+    <div class="card" style="margin-top:24px">
+      <div class="label">谁能看到什么</div>
+      <table class="matrix">
+        <thead><tr><th></th><th>群里</th><th>负责人私聊</th></tr></thead>
+        <tbody>
+          <tr><td>普通问题的回答</td><td><span class="yes"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg><span class="sr">能</span></span></td><td><span class="nope"><svg viewBox="0 0 12 12"><path d="M3 6h6"/></svg><span class="sr">不发</span></span></td></tr>
+          <tr><td>「收到，已记为 BUG-xxx」这一句</td><td><span class="yes"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg><span class="sr">能</span></span></td><td><span class="nope"><svg viewBox="0 0 12 12"><path d="M3 6h6"/></svg><span class="sr">不发</span></span></td></tr>
+          <tr><td>故障分析、修改方案、批准按钮</td><td><span class="nope"><svg viewBox="0 0 12 12"><path d="M3 6h6"/></svg><span class="sr">看不到</span></span></td><td><span class="yes"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg><span class="sr">能</span></span></td></tr>
+          <tr><td>电脑上的文件路径、代码目录、分支名</td><td><span class="nope"><svg viewBox="0 0 12 12"><path d="M3 6h6"/></svg><span class="sr">看不到</span></span></td><td><span class="yes"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg><span class="sr">能</span></span></td></tr>
+          <tr><td>修好以后的通知</td><td><span class="yes"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg><span class="sr">能</span></span></td><td><span class="yes"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg><span class="sr">能</span></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 记忆 -->
+    <div class="mem" style="margin-top:12px">
+      <div class="card">
+        <div class="label">它记得谁说过什么</div>
+        <div class="seg" role="radiogroup" aria-label="在哪里聊" id="memseg">
+          <button type="button" role="radio" aria-checked="true" data-mem="main">群里直接聊</button>
+          <button type="button" role="radio" aria-checked="false" data-mem="thread">在话题里聊</button>
+        </div>
+        <div class="mem-stage" style="margin-top:16px">
+          <div class="mem-view swap" id="mem-main">
+            <div class="people">
+              <div class="person"><span class="avatar" style="background:#4f7be8">甲</span><span class="memchip">甲的记忆</span></div>
+              <div class="person"><span class="avatar" style="background:#2aa876">乙</span><span class="memchip">乙的记忆</span></div>
+              <div class="person"><span class="avatar" style="background:#d27a2c">丙</span><span class="memchip">丙的记忆</span></div>
+            </div>
+            <p style="font-size:14px;color:var(--ink-2)">同一个群里，每人各记一份，互不串话。</p>
+          </div>
+          <div class="mem-view swap" id="mem-thread" hidden>
+            <div class="people">
+              <div class="person"><span class="avatar" style="background:#4f7be8">甲</span></div>
+              <div class="person"><span class="avatar" style="background:#2aa876">乙</span></div>
+              <div class="person"><span class="avatar" style="background:#d27a2c">丙</span></div>
+            </div>
+            <div class="shared-mem">
+              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 4h12v8H8l-3 3v-3H3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              这个话题的记忆，大家共用一份
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card mem-rules">
+        <div class="label">清记忆</div>
+        <ul>
+          <li>发 <span class="say">新话题</span> 只清<strong>你自己</strong>那份，不影响别人。</li>
+          <li>在话题里发，只删你自己问过的那几轮，并告诉你删了几轮。</li>
+          <li>只有负责人能一次清空整个群。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 三档使用范围 -->
+    <div class="card" style="margin-top:12px">
+      <div class="label">谁能用：负责人来定</div>
+      <div class="seg" role="radiogroup" aria-label="使用范围" id="accseg">
+        <button type="button" role="radio" aria-checked="false" data-acc="solo">仅我自己</button>
+        <button type="button" role="radio" aria-checked="true" data-acc="group_collab">群里同事可用<small>默认</small></button>
+        <button type="button" role="radio" aria-checked="false" data-acc="org_open">同事私聊也可用</button>
+      </div>
+      <div class="access-grid swap" id="accgrid" aria-live="polite"></div>
+      <p class="acc-desc swap" id="accdesc"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 豆包还是机器人 -->
+<section id="doubao">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">03</span><h2>找飞书助手，还是用豆包工作？</h2></div>
+    <p class="sec-sub">大多数情况直接找飞书助手。挑一件你要做的事，看该去哪。</p>
+
+    <div class="scen" role="radiogroup" aria-label="你要做的事" id="scen"></div>
+
+    <div class="answer swap" id="answer" aria-live="polite"></div>
+
+    <div class="label" style="margin-top:24px">三个去处</div>
+    <div class="dest picked" id="dest">
+      <div class="dest-col" data-d="bot">
+        <h3>直接找飞书助手</h3>
+        <div class="tag">私聊，或群里 @ 它 · 默认推荐</div>
+        <ul>
+          <li>回答一个字一个字跳出来；负责人私聊最快</li>
+          <li>群里协作、报故障、换 AI</li>
+          <li>改代码（只认负责人）</li>
+        </ul>
+      </div>
+      <div class="dest-col" data-d="doubao">
+        <h3>让豆包自己做</h3>
+        <div class="tag">豆包工作里，不用选技能</div>
+        <ul>
+          <li>看图、读文档、总结、翻译</li>
+          <li>做表格、做 PPT、写周报汇报</li>
+          <li>日常聊天</li>
+        </ul>
+      </div>
+      <div class="dest-col" data-d="skill">
+        <h3>豆包里选 feishu-local-ai</h3>
+        <div class="tag">豆包工作 · 本地电脑模式</div>
+        <ul>
+          <li>把截图、文件、原话原样交给电脑上的 Codex、Claude 或 Antigravity</li>
+          <li>它只看不改，回复原样带回</li>
+          <li>你点名了才会用</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px">
+      <div class="label">feishu-local-ai 是怎么转交的</div>
+      <div class="relay">
+        <div class="rstep"><span class="box">你在豆包里点名</span><span class="cap">豆包不改写、不看图</span></div>
+        <span class="arr" aria-hidden="true"></span>
+        <div class="rstep"><span class="box">原话 + 截图 + 文件</span><span class="cap">原样送到电脑上的 AI，本机直连</span></div>
+        <span class="arr" aria-hidden="true"></span>
+        <div class="rstep"><span class="box">电脑上的 AI 回复</span><span class="cap">开头写着「以下是本机 … 的原话」</span></div>
+      </div>
+
+      <div class="trig">
+        <div>
+          <div class="label">这样说会用它</div>
+          <ul>
+            <li><span class="yes"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg></span>用 / 或 @ 选中 feishu-local-ai</li>
+            <li><span class="yes"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg></span>「把这个报错交给本机 Claude 看看」</li>
+            <li><span class="yes"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg></span>「把这个报错交给 Codex 看」</li>
+            <li><span class="yes"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg></span>「让电脑上的 AI 排查这张截图」</li>
+          </ul>
+        </div>
+        <div>
+          <div class="label">这样说不会用它（豆包自己做）</div>
+          <ul>
+            <li><span class="nope"><svg viewBox="0 0 12 12"><path d="M3 6h6"/></svg></span>「总结一下这张图」</li>
+            <li><span class="nope"><svg viewBox="0 0 12 12"><path d="M3 6h6"/></svg></span>「帮我写一份本周周报」</li>
+            <li><span class="nope"><svg viewBox="0 0 12 12"><path d="M3 6h6"/></svg></span>没点名本机 AI 的编程问题</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="need">
+      <div class="card"><b>代价</b>比直接找飞书助手慢一些，也不会一个字一个字跳出来。要用时电脑得开着，豆包切到「本地电脑」模式。</div>
+      <div class="card"><b>怎么装</b>在配置网页点「一键装进本机豆包工作」，再到豆包的技能里勾选 feishu-local-ai。不用压缩包，不用填网址；没建飞书机器人也能用。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 常用口令 -->
+<section id="words">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">04</span><h2>常用口令</h2></div>
+    <p class="sec-sub">不用背英文命令，发中文就行。</p>
+    <div class="cmds">
+      <div class="card cmd"><span class="say">设置</span><p>弹出设置卡片，换 AI、看状态，点按钮就行。在飞书里，只有负责人私聊弹出的卡片能调谁能用；配置网页上也能调。</p></div>
+      <div class="card cmd"><span class="say">换AI</span><p>列出电脑上已登录的 AI，点一下切过去，前面的话接着聊。</p></div>
+      <div class="card cmd"><span class="say">新话题</span><p>清空你自己的聊天记忆，重新聊一件事。</p></div>
+      <div class="card cmd"><span class="say">状态</span><p>看它在不在线、正在用哪个 AI。</p></div>
+      <div class="card cmd"><span class="say">停止</span><p>让正在回答的那条停下来。</p></div>
+      <div class="card cmd"><span class="say">帮助</span><p>看全部用法。</p></div>
+    </div>
+    <p class="tip">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 8v4M9 5.5v.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      在群里发口令，也要先 @ 飞书助手。
+    </p>
+  </div>
+</section>
+
+<!-- 5 怎么装 -->
+<section id="setup">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">05</span><h2>想在自己电脑上装一个</h2></div>
+    <p class="sec-sub">只在群里用别人的飞书助手，不用装。想要自己的，三步。</p>
+    <div class="steps">
+      <div class="card stepc">
+        <span class="num">1</span>
+        <b>双击启动</b>
+        <p>解压后双击「启动飞书助手」。浏览器会自己打开配置网页。</p>
+        <div class="mac-first">
+          <b>苹果电脑第一次会被拦一下</b>
+          <ol>
+            <li>系统提示打不开时，先点「完成」。</li>
+            <li>打开「系统设置」→「隐私与安全性」，拉到最下面，点「仍要打开」。</li>
+            <li>按系统提示再确认一次（会要输入开机密码或按指纹）。</li>
+          </ol>
+          <p>只要一次。之后再打开、卸载都不会再拦；重新下载解压一份才会再拦一次。</p>
+        </div>
+      </div>
+      <div class="card stepc">
+        <span class="num">2</span>
+        <b>连上飞书，两种任选</b>
+        <div class="ways">
+          <div class="way">
+            <span class="way-ico" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 22 22"><rect x="2" y="2" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="2" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="2" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4.5" y="4.5" width="2" height="2" fill="currentColor"/><rect x="15.5" y="4.5" width="2" height="2" fill="currentColor"/><rect x="4.5" y="15.5" width="2" height="2" fill="currentColor"/><path d="M13 13h2.5v2.5H13zM17.5 13H20v2.5h-2.5zM15.5 15.5H18V18h-2.5zM13 18h2.5v2H13zM18 18h2v2h-2z" fill="currentColor"/></svg>
+            </span>
+            <div>
+              <b>手机扫码</b>
+              <p>打开手机飞书「扫一扫」，扫网页上的二维码，按手机上的提示确认。</p>
+            </div>
+          </div>
+          <div class="way-or" aria-hidden="true">或</div>
+          <div class="way">
+            <span class="way-ico" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 22 22"><rect x="2" y="3.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 19.5h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 10l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <b>电脑上直接授权</b>
+              <span class="mock-btn" aria-hidden="true">直接用当前浏览器授权</span>
+              <p>点二维码旁边这个按钮，在打开的飞书网页里按提示确认。</p>
+            </div>
+          </div>
+        </div>
+        <p>任选一种，机器人自动建好，后台开始运行。</p>
+      </div>
+      <div class="card stepc">
+        <span class="num">3</span>
+        <b>私聊它说句话</b>
+        <p>在飞书搜到它，发一句「你好」。扫码或授权时认上了你的账号，你就是负责人；没认上（比如粘贴密钥连的），第一个私聊它的人是负责人。</p>
+      </div>
+    </div>
+    <div class="need">
+      <div class="card"><b>开始前</b>电脑上至少登录好一个 AI。缺运行环境时，启动会弹中文提示，点一下就能打开官网下载页。</div>
+      <div class="card"><b>连上后，网页会接着提醒</b>配置网页会自动检查权限和可用范围（让同事也能用），缺什么给出指引和链接；再按提示把它拉进群就行。</div>
+    </div>
+    <p class="tip">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 8v4M9 5.5v.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      已经有飞书机器人，或者公司不让扫码建？点配置网页上的「粘贴密钥连接」，把应用编号和密钥贴进去也一样。
+    </p>
+  </div>
+</section>
+
+<!-- 常见问题 -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">06</span><h2>常见问题</h2></div>
+    <div class="faq" style="margin-top:16px">
+      <details>
+        <summary>关掉配置网页，它还会回消息吗？</summary>
+        <div class="a">会。它在电脑后台运行，关掉浏览器不影响。电脑关机就停了。</div>
+      </details>
+      <details>
+        <summary>在群里发消息没反应？</summary>
+        <div class="a">先 @ 飞书助手再说话。还不行，可能负责人选了「仅我自己」，问一下负责人。</div>
+      </details>
+      <details>
+        <summary>同事私聊它，它说只能在群里问？</summary>
+        <div class="a">负责人用的是默认的「群里同事可用」，私聊只回负责人。请在群里 @ 它。</div>
+      </details>
+      <details>
+        <summary>我问的是普通问题，怎么被转给负责人了？</summary>
+        <div class="a">分类拿不准时，它宁可多转也不漏转。负责人看了会处理，不影响你再问。</div>
+      </details>
+      <details>
+        <summary>同事能让它改代码吗？</summary>
+        <div class="a">不能直接改。同事的要求会转给负责人，负责人私聊里点了批准才动手。</div>
+      </details>
+      <details>
+        <summary>不用了怎么彻底停掉？</summary>
+        <div class="a">打开配置网页，点「停止并卸载后台自启」；或者直接双击文件夹里的「停止并卸载飞书助手」（Windows 和苹果电脑都有）。后台、开机自启和装进豆包工作的技能都会清掉，之后整个文件夹可以直接删。</div>
+      </details>
+      <details>
+        <summary>苹果电脑双击后提示打不开？</summary>
+        <div class="a">压缩包是从网上下载的，第一次打开时系统会拦一下。先点「完成」，再打开「系统设置」里的「隐私与安全性」，拉到最下面点「仍要打开」，再按系统提示确认一次（会要输入开机密码或按指纹）。只要一次：之后再打开、卸载都不会再拦，重新下载解压一份才会再拦一次。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">飞书助手 · 使用说明</div></footer>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* 换内容：淡出 → 换 → 淡入；减少动态效果时直接换 */
+  function swap(el, render) {
+    if (reduce || !el) { render(); return; }
+    clearTimeout(el._t);
+    el.classList.add('out');
+    el._t = setTimeout(function () { render(); el.classList.remove('out'); }, 140);
+  }
+
+  /* 单选组：方向键可切换 */
+  function radioGroup(root, onPick) {
+    var items = Array.prototype.slice.call(root.querySelectorAll('[role="radio"]'));
+    function pick(btn, focus) {
+      items.forEach(function (b) {
+        var on = b === btn;
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+      });
+      if (focus) btn.focus();
+      onPick(btn);
+    }
+    items.forEach(function (b, i) {
+      b.tabIndex = b.getAttribute('aria-checked') === 'true' ? 0 : -1;
+      b.addEventListener('click', function () { pick(b, false); });
+      b.addEventListener('keydown', function (e) {
+        var d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        pick(items[(i + d + items.length) % items.length], true);
+      });
+    });
+    return { items: items, pick: pick };
+  }
+
+  /* ---------- 群消息模拟器 ---------- */
+  var KIND = {
+    question: { name: '普通问题', color: 'var(--q)' },
+    bug: { name: '报故障', color: 'var(--bug)' },
+    change: { name: '要改代码', color: 'var(--chg)' },
+    owner: { name: '负责人本人', color: 'var(--own)' }
+  };
+  var SAMPLES = {
+    colleague: [
+      { text: 'Excel 里 VLOOKUP 一直返回 #N/A，怎么排查？', kind: 'question' },
+      { text: '订单页面打开是一片空白', kind: 'bug' },
+      { text: '把首页的公告栏去掉', kind: 'change' },
+      { text: '这个报错是什么意思：ECONNRESET', kind: 'question' }
+    ],
+    owner: [
+      { text: '解释一下这段 SQL 是做什么的', kind: 'owner' },
+      { text: '把这份会议记录整理成三条要点', kind: 'owner' }
+    ]
+  };
+  var sender = 'colleague';
+  var msgsEl = $('msgs');
+  var msgGroup = null;
+
+  function bubble(cls, from, html) {
+    return '<div class="bubble ' + cls + '">' + (from ? '<span class="from">' + esc(from) + '</span>' : '') + html + '</div>';
+  }
+
+  function renderSample(s) {
+    var who = sender === 'owner' ? '负责人' : '同事甲';
+    var ask = bubble('me', who, '<span style="color:var(--accent)">@飞书助手</span> ' + esc(s.text));
+    var g = ask, o = '';
+    var k = s.kind;
+    if (k === 'question') {
+      g += bubble('bot', '飞书助手', '（直接回答这个问题，不带任何文件路径）');
+      o = '<div class="empty">这条不打扰负责人。</div>';
+    } else if (k === 'bug' || k === 'change') {
+      var line = k === 'bug'
+        ? '收到，已记为 BUG-012，转给负责人看了，修好会在这里说一声。'
+        : '收到，已记为 BUG-013，转给负责人确认了，改好会在这里说一声。';
+      g += bubble('bot', '飞书助手', esc(line));
+      o = bubble('bot card-like', '飞书助手', '群里的同事甲报了一个' + (k === 'bug' ? '问题' : '修改需求') + '（' + (k === 'bug' ? 'BUG-012' : 'BUG-013') + '）<br>只读排查后的原因和修改方案…'
+        + '<div class="btns"><span class="pri">批准修改</span><span>先不改</span></div>');
+      o += '<div class="empty">负责人点了「批准修改」才动手，在单独的分支里改。改好后，改动明细只发给负责人，群里只收到一句：' + (k === 'bug' ? 'BUG-012 已经修好了' : 'BUG-013 已经改好了') + '，等负责人验收后上线。</div>';
+    } else {
+      g += bubble('bot', '飞书助手', '（照常回答）');
+      o = '<div class="empty">负责人的消息不用 AI 分类，直接回答。负责人自己在群里报故障，也会记个编号，分析发到负责人私聊。</div>';
+    }
+    return { g: g, o: o };
+  }
+
+  function showSample(s) {
+    var isOwner = sender === 'owner';
+    var lane = isOwner ? 'owner' : s.kind;
+    // 流程图
+    $('n-cls').classList.toggle('live', !isOwner);
+    $('n-cls').style.opacity = isOwner ? '.45' : '';
+    swap($('v-who'), function () {
+      $('v-who').innerHTML = isOwner ? '<span style="color:var(--own)">负责人 → 跳过分类</span>' : '<span style="color:var(--ink)">同事 → 去分类</span>';
+    });
+    swap($('v-cls'), function () {
+      $('v-cls').innerHTML = isOwner ? '' : '<span style="color:' + KIND[lane].color + '">→ ' + KIND[lane].name + '</span>';
+    });
+    Array.prototype.forEach.call($('lanes').children, function (l) {
+      l.classList.toggle('on', l.getAttribute('data-k') === lane);
+    });
+    // 两块屏
+    var out = renderSample(s);
+    swap($('scr-group'), function () { $('scr-group').innerHTML = out.g; });
+    swap($('scr-owner'), function () { $('scr-owner').innerHTML = out.o; });
+  }
+
+  function buildMsgs() {
+    var list = SAMPLES[sender];
+    msgsEl.innerHTML = list.map(function (s, i) {
+      return '<button type="button" class="msg-chip" role="radio" aria-checked="' + (i === 0) + '" data-i="' + i + '"><span class="at">@飞书助手</span> ' + esc(s.text) + '</button>';
+    }).join('');
+    msgGroup = radioGroup(msgsEl, function (btn) { showSample(list[+btn.getAttribute('data-i')]); });
+    showSample(list[0]);
+  }
+  radioGroup($('sender'), function (btn) { sender = btn.getAttribute('data-sender'); buildMsgs(); });
+  buildMsgs();
+
+  /* ---------- 记忆 ---------- */
+  radioGroup($('memseg'), function (btn) {
+    var thread = btn.getAttribute('data-mem') === 'thread';
+    var show = thread ? $('mem-thread') : $('mem-main');
+    var hide = thread ? $('mem-main') : $('mem-thread');
+    hide.hidden = true;
+    show.hidden = false;
+    if (!reduce) {
+      show.classList.add('out');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { show.classList.remove('out'); }); });
+    }
+  });
+
+  /* ---------- 三档使用范围 ---------- */
+  var CHECK = '<span class="yes"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg></span>';
+  var DASH = '<span class="nope"><svg viewBox="0 0 12 12"><path d="M3 6h6"/></svg></span>';
+  var ACC = {
+    solo: {
+      desc: '私聊和群聊都只回负责人一个人，同事发消息不消耗负责人的额度。',
+      cells: [
+        ['负责人私聊', true, '什么都能做'],
+        ['负责人在群里 @', true, '照常使用'],
+        ['同事在群里 @', false, '不回应'],
+        ['同事私聊', false, '回一句：只供负责人使用']
+      ]
+    },
+    group_collab: {
+      desc: '私聊只回负责人；同事在群里 @ 它能提问、报问题，改不了代码。',
+      cells: [
+        ['负责人私聊', true, '什么都能做'],
+        ['负责人在群里 @', true, '照常使用'],
+        ['同事在群里 @', true, '问问题、报故障'],
+        ['同事私聊', false, '回一句：请在群里 @ 我']
+      ]
+    },
+    org_open: {
+      desc: '同事在群里和私聊都能日常提问；看不到负责人电脑上的路径，也改不了代码。',
+      cells: [
+        ['负责人私聊', true, '什么都能做'],
+        ['负责人在群里 @', true, '照常使用'],
+        ['同事在群里 @', true, '问问题、报故障'],
+        ['同事私聊', true, '和群里一样先分类']
+      ]
+    }
+  };
+  function showAcc(id) {
+    var a = ACC[id];
+    swap($('accgrid'), function () {
+      $('accgrid').innerHTML = a.cells.map(function (c) {
+        return '<div class="acc' + (c[1] ? '' : ' off') + '"><span class="who2">' + c[0] + '</span><span class="st">' + (c[1] ? CHECK + '能用' : DASH + '不能用') + '</span><p>' + c[2] + '</p></div>';
+      }).join('');
+    });
+    swap($('accdesc'), function () { $('accdesc').textContent = a.desc; });
+  }
+  radioGroup($('accseg'), function (btn) { showAcc(btn.getAttribute('data-acc')); });
+  showAcc('group_collab');
+
+  /* ---------- 豆包还是机器人 ---------- */
+  var DNAME = { bot: '直接找飞书助手', doubao: '让豆包自己做', skill: '豆包里选 feishu-local-ai' };
+  var SCEN = [
+    { t: '同事在群里想问个问题', d: 'bot', why: '在群里 @ 飞书助手就行，它直接回答。' },
+    { t: '系统出故障了，想报给负责人', d: 'bot', why: '在群里 @ 飞书助手说清楚现象，它会记下编号，把分析私下转给负责人。' },
+    { t: '用手机随手问一句，想马上看到回答', d: 'bot', why: '飞书助手回答一个字一个字跳出来。同事在群里问，会先等分类，一般几秒，最长约一分钟。' },
+    { t: '这个 AI 额度用完了，想换一个接着聊', d: 'bot', why: '对飞书助手发「换AI」，点一下就换，前面聊的接着用。' },
+    { t: '总结一张图、一份文档，或者写周报做 PPT', d: 'doubao', why: '豆包自己就会做，不用选任何技能。' },
+    { t: '在豆包里，想把这张报错截图原样交给电脑上的 Claude 排查', d: 'skill', why: '用 / 或 @ 选中 feishu-local-ai，或直接说「交给本机 Claude 看看」。截图和原话原样送过去，回复原样带回，只看不改。' },
+    { t: '让豆包读完一篇飞书需求文档，再交给电脑上的 AI 对照本地项目查', d: 'skill', why: '点名 feishu-local-ai。豆包会先把文档导出成文件再转交；读不到会直说，不拿印象代替。' },
+    { t: '要真的改代码', d: 'bot', why: '找飞书助手。只有负责人能批准修改，改在单独的分支里。feishu-local-ai 只看不改。' }
+  ];
+  var scenEl = $('scen');
+  scenEl.innerHTML = SCEN.map(function (s, i) {
+    return '<button type="button" role="radio" aria-checked="' + (i === 0) + '" data-i="' + i + '">' + esc(s.t) + '<span class="where">' + (s.d === 'bot' ? '飞书助手' : s.d === 'doubao' ? '豆包' : '本机技能') + '</span></button>';
+  }).join('');
+  function showScen(s) {
+    Array.prototype.forEach.call($('dest').children, function (c) {
+      c.classList.toggle('on', c.getAttribute('data-d') === s.d);
+    });
+    swap($('answer'), function () {
+      $('answer').innerHTML = '<b>→ ' + DNAME[s.d] + '</b><p>' + esc(s.why) + '</p>';
+    });
+  }
+  radioGroup(scenEl, function (btn) { showScen(SCEN[+btn.getAttribute('data-i')]); });
+  showScen(SCEN[0]);
+
+  /* ---------- 导航高亮 ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var id = e.target.id;
+        links.forEach(function (a) {
+          var on = a.getAttribute('href') === '#' + id;
+          a.classList.toggle('on', on);
+          if (on && a.scrollIntoView && a.parentNode.scrollWidth > a.parentNode.clientWidth) {
+            a.parentNode.scrollTo({ left: a.offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth' });
+          }
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['what', 'group', 'doubao', 'words', 'setup'].forEach(function (id) { io.observe($(id)); });
+  }
+})();
+</script>
+</body>
+</html>

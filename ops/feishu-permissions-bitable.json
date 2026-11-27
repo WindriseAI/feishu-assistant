@@ -1,0 +1,9 @@
+{
+  "scopes": {
+    "tenant": [
+      "bitable:app",
+      "bitable:app:readonly"
+    ],
+    "user": []
+  }
+}

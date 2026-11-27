@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "summary": {
+      "type": "string",
+      "description": "One-sentence Chinese summary of the reported bug"
+    },
+    "rootCause": {
+      "type": "string",
+      "description": "Concise root cause diagnosis referencing actual files and symbols"
+    },
+    "fixPlan": {
+      "type": "string",
+      "description": "Concrete step-by-step fix plan and verification approach"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of relative file paths expected to be edited"
+    },
+    "risk": {
+      "type": "string",
+      "enum": ["low", "medium", "high"],
+      "description": "Risk level of the proposed fix"
+    }
+  },
+  "required": ["summary", "rootCause", "fixPlan", "files", "risk"]
+}
