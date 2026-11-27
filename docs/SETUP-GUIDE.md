@@ -1,4 +1,4 @@
-# feishu-agy-bot 零基础极简上手指南
+# feishu-assistant 零基础极简上手指南
 
 照着下面 6 步从头点到尾，大约 5 分钟就能把飞书机器人连上本机 Antigravity (`agy`)，并挂在 Windows 后台静默运行。
 

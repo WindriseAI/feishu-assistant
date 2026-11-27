@@ -360,7 +360,7 @@ export async function launchSetupWebBackground({
         ? ['//B', setupWebVbs, '--node-exe', process.execPath, ...workerExtraArgs]
         : [entryScript, '--setup-web', '--setup-web-worker', ...workerExtraArgs],
       workingDirectory: resolvedRoot,
-      description: 'feishu-agy-bot 本地可视化配置中心后台服务',
+      description: 'feishu-assistant 本地可视化配置中心后台服务',
       spawnImpl,
       timeoutMs: 15_000,
     });
@@ -1180,7 +1180,7 @@ export async function main(argv = process.argv.slice(2)) {
     bot.resumePendingWork();
   }
 
-  logger.info('feishu-agy-bot 启动完成', {
+  logger.info('feishu-assistant 启动完成', {
     mode: config.feishuWsEnabled
       ? doubaoMcpAddr
         ? 'feishu-ws + doubao-mcp'

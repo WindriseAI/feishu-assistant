@@ -108,7 +108,7 @@ if ($targetDaemonPids.Count -eq 0) {
     if ($IncludeSetupWeb -and (Test-Path $WebStateFile)) {
         Remove-Item -Path $WebStateFile -Force -ErrorAction SilentlyContinue
     }
-    Write-Output "未检测到正在运行的 feishu-agy-bot 后台进程。"
+    Write-Output "未检测到正在运行的 feishu-assistant 后台进程。"
     exit 0
 }
 
@@ -150,5 +150,5 @@ if ($IncludeSetupWeb -and (Test-Path $WebStateFile)) {
 if ($stoppedCount -eq 0) {
     Write-Output "已清理残留状态文件，未发现存活进程。"
 } else {
-    Write-Output "feishu-agy-bot 已全部停止并释放目录占用。"
+    Write-Output "feishu-assistant 已全部停止并释放目录占用。"
 }

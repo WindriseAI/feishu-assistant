@@ -29,7 +29,7 @@ const DEFAULT_BUGS = [
 
 function printHelp() {
   console.log(`
-feishu-agy-bot 本地离线全流程仿真台（无需飞书 App ID / App Secret）
+feishu-assistant 本地离线全流程仿真台（无需飞书 App ID / App Secret）
 
 用法：
   node tools/dry-run-sim.mjs [选项]
@@ -466,7 +466,7 @@ function buildSummaryCardV2(bugRecords, batchId, slotText) {
       template: 'blue',
       title: {
         tag: 'plain_text',
-        content: `🛠 feishu-agy-bot 定时 Bug 诊断汇总（${bugRecords.length} 条待确认）`,
+        content: `🛠 feishu-assistant 定时 Bug 诊断汇总（${bugRecords.length} 条待确认）`,
       },
     },
     body: {
@@ -609,7 +609,7 @@ async function main() {
 
   try {
     console.log('====================================================================');
-    console.log('  feishu-agy-bot 本地离线全流程仿真台（零外部依赖 / 免飞书凭证）');
+    console.log('  feishu-assistant 本地离线全流程仿真台（零外部依赖 / 免飞书凭证）');
     console.log('====================================================================');
 
     // 1. 启动预检：定时配置 + 脱敏自检

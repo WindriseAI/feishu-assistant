@@ -316,7 +316,7 @@ function readTailConnectionState(logFilePath) {
       const buf = Buffer.alloc(readSize);
       fs.readSync(fd, buf, 0, readSize, stat.size - readSize);
       const tail = buf.toString('utf8');
-      if (tail.includes('feishu-agy-bot 启动完成')) {
+      if (tail.includes('feishu-assistant 启动完成')) {
         return '已上线';
       }
       if (tail.includes('收到 SIGINT') || tail.includes('收到 SIGTERM') || tail.includes('守护进程退出')) {
@@ -421,7 +421,7 @@ export async function runWindowsScheduledTaskAction({
   execute,
   args = [],
   workingDirectory = PROJECT_ROOT,
-  description = 'feishu-agy-bot 用户态后台任务',
+  description = 'feishu-assistant 用户态后台任务',
   spawnImpl = spawn,
   timeoutMs = 15_000,
 } = {}) {
@@ -1010,7 +1010,7 @@ export function createServiceController(options = {}) {
             execute: useVbs ? 'wscript.exe' : resolvedNodeExe,
             args: useVbs ? ['//B', startVbs, '--node-exe', resolvedNodeExe] : [entryScript, '--daemon'],
             workingDirectory: projectRoot,
-            description: 'feishu-agy-bot 用户态静默后台服务',
+            description: 'feishu-assistant 用户态静默后台服务',
             spawnImpl,
             timeoutMs: 15_000,
           });

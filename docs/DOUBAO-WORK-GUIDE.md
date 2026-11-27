@@ -17,7 +17,7 @@
   └── 自定义 MCP 连接器（Streamable HTTP /mcp 或 SSE /sse + Bearer Token + x-aily-jwt）
           │
           ▼（HTTPS 隧道，本机默认仅监听 127.0.0.1）
-本机 feishu-agy-bot（src/doubao-mcp.mjs）
+本机 feishu-assistant（src/doubao-mcp.mjs）
   ├── 验签鉴权：timingSafeEqual 校验 Token + HS256 验签 x-aily-jwt 提取飞书调用者身份
   ├── 6 个专用 MCP 工具（查引擎 / 切引擎 / 直接对话 / 只读分析 Bug / 定时汇总 / 审批后独立分支修复）
   └── 本机多模型 Harness（Antigravity / Codex / Claude Code / Gemini / OpenCode 豆包 Coding Plan / Qwen / Kimi / Qoder）

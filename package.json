@@ -1,5 +1,5 @@
 {
-  "name": "feishu-agy-bot",
+  "name": "feishu-assistant",
   "version": "1.0.0",
   "description": "Feishu long-connection bot & Doubao Work MCP bridge for local multi-harness coding CLIs with portable cross-model context",
   "type": "module",

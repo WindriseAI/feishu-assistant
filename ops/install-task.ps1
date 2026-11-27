@@ -66,7 +66,7 @@ Register-ScheduledTask `
     -Trigger $trigger `
     -Settings $settings `
     -Principal $principal `
-    -Description "feishu-agy-bot 登录后静默后台守护进程" `
+    -Description "feishu-assistant 登录后静默后台守护进程" `
     -Force | Out-Null
 
 Write-Output "已成功注册当前用户级开机自启计划任务: $TaskName"

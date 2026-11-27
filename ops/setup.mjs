@@ -18,7 +18,7 @@ const FEISHU_TOKEN_URL =
 function printBanner() {
   console.log('');
   console.log('==============================================');
-  console.log('   feishu-agy-bot 命令行备选配置向导 (setup:cli)');
+  console.log('   feishu-assistant 命令行备选配置向导 (setup:cli)');
   console.log('   推荐使用零命令行网页版：双击「双击打开飞书助手配置.vbs」或运行 npm run setup');
   console.log('==============================================');
   console.log(`仓库目录: ${REPO_ROOT}`);
